@@ -157,6 +157,10 @@ Here are the amazing [contributors](https://github.com/OWASP/NodeGoat/graphs/con
 
 - Thanks to JetBrains for providing licenses to fantastic [WebStorm IDE](https://www.jetbrains.com/webstorm/) to build this project.
 
+## Security note
+
+The transitive dependency `set-value` is pinned to version 4.1.0 via npm overrides in `package.json` to address [CVE-2019-10747](https://nvd.nist.gov/vuln/detail/CVE-2019-10747), a prototype pollution vulnerability in versions prior to 2.0.1.
+
 ## License
 
 Code licensed under the [Apache License v2.0.](http://www.apache.org/licenses/LICENSE-2.0)
