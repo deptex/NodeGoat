@@ -26,6 +26,7 @@
     "//": "a9 insecure components"
   },
   "overrides": {
+    "//": "CVE-2019-10747: set-value < 3.0.1 allows prototype pollution",
     "set-value": ">=3.0.1"
   },
   "scripts": {
