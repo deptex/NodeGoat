@@ -25,6 +25,10 @@
   "comments": {
     "//": "a9 insecure components"
   },
+  "//": "CVE-2019-10747: set-value < 3.0.1 allows prototype pollution",
+  "overrides": {
+    "set-value": ">=3.0.1"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "cross-env PORT=5000 nodemon",
