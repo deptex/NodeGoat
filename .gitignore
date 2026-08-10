@@ -27,5 +27,8 @@ test/e2e/videos/
 .env.local
 .env
 
+# ignore private keys
+artifacts/cert/server.key
+
 # ignore Snyk Code scanner files
 .dccache
