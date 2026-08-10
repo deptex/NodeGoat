@@ -68,8 +68,12 @@ const index = (app, db) => {
 
     // Handle redirect for learning resources link
     app.get("/learn", isLoggedIn, (req, res) => {
-        // Insecure way to handle redirects by taking redirect url from query string
-        return res.redirect(req.query.url);
+        // Only allow relative redirects to prevent open redirect vulnerability
+        const url = req.query.url;
+        if (url && url.startsWith("/")) {
+            return res.redirect(url);
+        }
+        return res.redirect("/");
     });
 
     // Research Page
