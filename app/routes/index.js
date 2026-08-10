@@ -68,7 +68,10 @@ const index = (app, db) => {
 
     // Handle redirect for learning resources link
     app.get("/learn", isLoggedIn, (req, res) => {
-        // Only allow relative redirects to prevent open redirect vulnerability
+        // Only allow relative redirects (starting with "/") to prevent open redirect
+        // vulnerabilities.  This allow-list ensures an attacker cannot use the url
+        // parameter to redirect users to an arbitrary external site (e.g.,
+        // /learn?url=https://evil.com).
         const url = req.query.url;
         if (url && url.startsWith("/")) {
             return res.redirect(url);
